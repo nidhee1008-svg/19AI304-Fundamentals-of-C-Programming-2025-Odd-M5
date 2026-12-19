@@ -39,10 +39,50 @@
 ### Step 12: 
   Stop
 # Program:
-# Output:
-# Result: 
-  Thus, the program was implemented and executed successfully, and the required output was obtained.
 
+```c
+#include <stdio.h>
+
+void swapValue(int a, int b) {
+    int temp = a; a = b; b = temp;
+    printf("Inside value function: %d %d\n", a, b);
+}
+
+void swapReference(int *a, int *b) {
+    int temp = *a; *a = *b; *b = temp;
+}
+
+int main(void) {
+    int a, b;
+    printf("Enter two integers: ");
+    if (scanf("%d%d", &a, &b) != 2) return 1;
+    swapValue(a, b);
+    printf("After call by value: %d %d\n", a, b);
+    swapReference(&a, &b);
+    printf("After pointer swap: %d %d\n", a, b);
+    return 0;
+}
+```
+
+# Output:
+
+Sample input
+
+```text
+10 20
+```
+
+Program output
+
+```text
+Enter two integers: Inside value function: 20 10
+After call by value: 10 20
+After pointer swap: 20 10
+```
+
+# Result:
+
+Demonstrated that a value swap leaves the caller unchanged and a pointer swap changes the caller's variables.
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
@@ -77,10 +117,47 @@
 ### Step 10:
   Stop
 # Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
 
+```c
+#include <stdio.h>
+
+unsigned long long fibo(int n, unsigned long long *memo) {
+    if (n < 2) return (unsigned)n;
+    if (memo[n] == 0)
+        memo[n] = fibo(n - 1, memo) + fibo(n - 2, memo);
+    return memo[n];
+}
+
+int main(void) {
+    int n;
+    unsigned long long memo[94] = {0};
+    printf("Enter number of terms (1-94): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 94) return 1;
+    printf("Fibonacci: ");
+    for (int i = 0; i < n; ++i)
+        printf("%s%llu", i ? " " : "", fibo(i, memo));
+    putchar('\n');
+    return 0;
+}
+```
+
+# Output:
+
+Sample input
+
+```text
+7
+```
+
+Program output
+
+```text
+Enter number of terms (1-94): Fibonacci: 0 1 1 2 3 5 8
+```
+
+# Result:
+
+Generated the requested number of Fibonacci terms using recursion.
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
@@ -119,10 +196,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
 
+```c
+#include <stdio.h>
+
+void printEvenOdd(int current, int limit) {
+    if (current > limit) return;
+    printf("%d", current);
+    if (limit - (long long)current >= 2) {
+        printf(", ");
+        printEvenOdd(current + 2, limit);
+    }
+}
+
+int main(void) {
+    int lower, upper;
+    printf("Enter lower and upper limits: ");
+    if (scanf("%d%d", &lower, &upper) != 2 || lower > upper ||
+        (long long)upper - lower > 2000) return 1;
+    printf("%s numbers: ", lower % 2 == 0 ? "Even" : "Odd");
+    printEvenOdd(lower, upper);
+    putchar('\n');
+    return 0;
+}
+```
+
+# Output:
+
+Sample input
+
+```text
+2 10
+```
+
+Program output
+
+```text
+Enter lower and upper limits: Even numbers: 2, 4, 6, 8, 10
+```
+
+# Result:
+
+Printed the even or odd sequence within the entered range using recursion.
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
@@ -161,10 +276,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
 
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    long long sum = 0;
+    printf("Enter number of integers: ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100000) return 1;
+    int *a = calloc((size_t)n, sizeof *a);
+    if (!a) return 1;
+    puts("Enter integers:");
+    for (int i = 0; i < n; ++i) {
+        if (scanf("%d", &a[i]) != 1) { free(a); return 1; }
+        sum += a[i];
+    }
+    printf("Sum = %lld\n", sum);
+    free(a);
+    return 0;
+}
+```
+
+# Output:
+
+Sample input
+
+```text
+4
+10 20 30 40
+```
+
+Program output
+
+```text
+Enter number of integers: Enter integers:
+Sum = 100
+```
+
+# Result:
+
+Allocated an integer array with calloc(), calculated its sum and freed the memory.
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
@@ -197,6 +350,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+```c
+#include <stdio.h>
+
+void display(const int a[], int n) {
+    for (int i = 0; i < n; ++i) printf("%s%d", i ? " " : "", a[i]);
+    putchar('\n');
+}
+
+int main(void) {
+    int a[100], n;
+    printf("Enter number of elements: ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100) return 1;
+    puts("Enter elements:");
+    for (int i = 0; i < n; ++i)
+        if (scanf("%d", &a[i]) != 1) return 1;
+    printf("Array elements: ");
+    display(a, n);
+    return 0;
+}
+```
+
 # Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
+
+Sample input
+
+```text
+3
+4 8 12
+```
+
+Program output
+
+```text
+Enter number of elements: Enter elements:
+Array elements: 4 8 12
+```
+
+# Result:
+
+Displayed the array elements using a user-defined function.
+
